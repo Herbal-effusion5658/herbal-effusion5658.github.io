@@ -259,12 +259,12 @@ au.addEventListener('play',()=>{pp.innerHTML='&#10074;&#10074;';pp.setAttribute(
 au.addEventListener('pause',()=>{pp.innerHTML='&#9654;';pp.setAttribute('aria-label','Play');b.classList.add('idle');bars.forEach(s=>s.style.height='8%')});
 au.addEventListener('ended',()=>{qi=(qi+1)%tracks.length;load();play()});
 au.addEventListener('timeupdate',()=>{pf.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'});
-// Map 48 bars across the spectrum (log scale, lows on the left), mirrored-free.
-const lo=1,hi=96,edges=bars.map((_,i)=>Math.round(lo*Math.pow(hi/lo,i/bars.length)));
+// Map 48 bars across the spectrum (log scale, lows on the left).
+const hi=100,edges=[];bars.forEach((_,i)=>{const e=2+Math.round(96*Math.pow(i/bars.length,1.7));edges.push(i&&e<=edges[i-1]?edges[i-1]+1:e)});
 (function tick(){
   if(an&&!au.paused){an.getByteFrequencyData(freq);
     bars.forEach((s,i)=>{const a=edges[i],z=Math.max(a+1,edges[i+1]||hi);let m=0;for(let k=a;k<z;k++)m=Math.max(m,freq[k]);
-      s.style.height=Math.round(6+90*Math.pow(m/255,1.4))+'%'})}
+      s.style.height=Math.round(5+88*Math.pow(m/255,2.2+(1-i/bars.length)*.8))+'%'})}
   requestAnimationFrame(tick)})();
 </script>
 </body>
