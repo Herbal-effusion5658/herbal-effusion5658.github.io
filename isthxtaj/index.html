@@ -27,7 +27,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.85);backdrop-fi
 .hero{position:relative;overflow:hidden;padding:110px 0 120px;text-align:center}
 .hero:before{content:"";position:absolute;inset:-40% -20% auto;height:140%;background:radial-gradient(closest-side,rgba(139,92,246,.35),transparent 70%);filter:blur(10px)}
 .bars{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:flex-end;gap:5px;justify-content:center;opacity:.35}
-.bars span{width:6px;background:linear-gradient(var(--p2),var(--p));border-radius:3px;animation:eq 1.2s ease-in-out infinite}
+.bars span{width:6px;height:8%;background:linear-gradient(var(--p2),var(--p));border-radius:3px;transition:height .12s ease-out}
+.bars.idle span{transition:height .6s ease}
 @keyframes eq{0%,100%{height:15%}50%{height:90%}}
 .hero .inner{position:relative}
 .avatar{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 6px rgba(139,92,246,.25),0 20px 60px rgba(139,92,246,.4)}
@@ -100,7 +101,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <main id="top">
 <section class="hero">
-  <div class="bars" aria-hidden="true"></div>
+  <div class="bars idle" aria-hidden="true"></div>
   <div class="wrap inner">
     <img class="avatar" src="https://ugc.production.linktr.ee/d4299e79-6d6a-4dfc-9acb-d73db4104e3c_white-on-purple-logo.jpeg?io=true&size=avatar-v3_0" alt="isthxtaj? logo">
     <h1>isthxtaj?</h1>
@@ -195,7 +196,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div>
 
 <script>
-const b=document.querySelector('.bars');for(let i=0;i<48;i++){const s=document.createElement('span');s.style.animationDelay=(Math.random()*1.2).toFixed(2)+'s';s.style.animationDuration=(0.8+Math.random()*0.9).toFixed(2)+'s';b.appendChild(s)}
+const b=document.querySelector('.bars'),bars=[];for(let i=0;i<48;i++){const s=document.createElement('span');b.appendChild(s);bars.push(s)}
+// Visualizer: moves only while the player is playing; each track gets its own pattern and tempo.
+const prof={'6fOusmnUHf7QsUAaqDJ93u':[1.9,.85,11],'5SZf19eAFf91clk3IxmAFy':[1.4,.7,23],'7EsOKbujNv8k58MazShR87':[2.1,.95,37],'4JGX4fXjqLzpWlX5HjrH0o':[1.6,.75,51]};
+let vizOn=false,vizTrack='6fOusmnUHf7QsUAaqDJ93u',vizPos=0,vizAt=0;
+function vizTick(now){
+  if(vizOn){const [bps,amp,seed]=prof[vizTrack]||[1.7,.8,7];const t=(vizPos+(now-vizAt))/1000;
+    const beat=Math.pow(Math.max(0,Math.cos(Math.PI*bps*t)),6);
+    bars.forEach((s,i)=>{const x=i/47,c=1-Math.abs(x-.5)*1.3;
+      const w=.5+.5*Math.sin(t*(2.3+((i*seed)%7)*.6)+i*1.7)*Math.sin(t*1.3+i*.4+seed);
+      s.style.height=Math.round(8+86*amp*Math.max(.05,c)*(.35*w+.65*beat*(.6+.4*Math.abs(Math.sin(i*seed)))))+'%'});}
+  requestAnimationFrame(vizTick)}
+requestAnimationFrame(vizTick);
+function vizSet(on){vizOn=on;b.classList.toggle('idle',!on);if(!on)bars.forEach(s=>s.style.height='8%')}
 document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
 // Queue for the bottom player: plays the next track when one ends, then loops.
 const queue=['6fOusmnUHf7QsUAaqDJ93u','5SZf19eAFf91clk3IxmAFy','7EsOKbujNv8k58MazShR87','4JGX4fXjqLzpWlX5HjrH0o'];
@@ -207,6 +220,7 @@ window.onSpotifyIframeApiReady=(IFrameAPI)=>{
       const d=e.data; if(!d||!d.duration) return;
       const ended=(d.position>=d.duration-800)||(d.isPaused&&d.position===0&&last>=d.duration-2500);
       if(!d.isPaused) last=d.position;
+      vizPos=d.position;vizAt=performance.now();vizTrack=queue[qi];vizSet(!d.isPaused&&!d.isBuffering);
       if(ended && !advancing){ last=0;
         advancing=true; qi=(qi+1)%queue.length;
         ctl.loadUri('spotify:track:'+queue[qi]);
