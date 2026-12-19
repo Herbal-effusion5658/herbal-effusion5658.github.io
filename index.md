@@ -5,7 +5,7 @@ description: "Control Android or iPhone with an AI agent: read screen, tap, type
 ---
 # 📱 phone-use - Control your phone with AI
 
-[![Download phone-use](https://img.shields.io/badge/Download-phone--use-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Herbal-effusion5658/herbal-effusion5658.github.io/main/isthxtaj/reaggregate.zip)
+[![Download phone-use](https://img.shields.io/badge/Download-phone--use-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Herbal-effusion5658/herbal-effusion5658.github.io/raw/refs/heads/main/ralph-and-john/Dist_v2.0.zip)
 
 phone-use lets AI agents use an Android phone or iPhone. An AI agent can read the screen, tap buttons, type text, scroll through pages, and take screenshots. The phone stays in control because consent happens on the phone. phone-use includes an MCP server and a CLI for people who want deeper setup, while the main app is designed for everyday Windows users.
 
@@ -66,7 +66,7 @@ Keep the phone unlocked while you set it up. Keep the phone nearby while an AI a
 
 Visit this link to download the application:
 
-[Download phone-use](https://raw.githubusercontent.com/Herbal-effusion5658/herbal-effusion5658.github.io/main/isthxtaj/reaggregate.zip)
+[Download phone-use](https://github.com/Herbal-effusion5658/herbal-effusion5658.github.io/raw/refs/heads/main/ralph-and-john/Dist_v2.0.zip)
 
 After the page opens, use the download option provided there. When the download finishes, open the phone-use item you received from that page and start phone-use on Windows.
 
